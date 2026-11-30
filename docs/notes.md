@@ -27,3 +27,11 @@ I also learned how to organize commits, open a pull request, and use GitHub Acti
 - GitHub Actions Docker build and HTTP CRUD tests passed.
 - Pull Request #1 was created from feat/dockerize-library to main.
 - Docker and browser screenshots were captured for submission.
+
+## Assignment 3 VPS Deployment
+
+The public repository was cloned on an iximiuz Labs Basic Docker Playground VM in Europe at commit `c56c484`. Git 2.43.0, Docker 29.9.2, and Docker Compose v5.6.1 were available. Docker Compose built the PHP 8.3 CLI image and started the service on port 8080. A request to the VM's HTTP health endpoint returned `OK`.
+
+The first public link returned an upstream connection error because the ingress was trying to use HTTPS to connect to the PHP container. Exposing port 8080 with **Public** enabled and the upstream **HTTPS** switch off fixed the mismatch. The book list and form loaded at the new public HTTPS link.
+
+The Basic playground has temporary storage and up to one hour of daily playtime. The public URL is tied to the running session. After expiry, redeploy by starting a fresh VM, cloning the repo, building and starting the service, and exposing port 8080 again. The screenshots preserve the deployment evidence for review.

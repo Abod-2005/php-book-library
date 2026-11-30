@@ -4,7 +4,7 @@ A PHP personal book library with validated add, edit and delete operations, deve
 
 ## Stack and behavior
 
-PHP 8.3 CLI, PHP sessions, HTML and Bootstrap 5 from a CDN. There is no database or package installation step. Each browser session has its own list; changes are temporary and may disappear when the session expires or the container is recreated. Internet access is needed for Bootstrap styling and the delete confirmation modal. This educational application has no authentication and is intended for local use.
+PHP 8.3 CLI, PHP sessions, HTML and Bootstrap 5 from a CDN. There is no database or package installation step. Each browser session has its own list; changes are temporary and may disappear when the session expires or the container is recreated. Internet access is needed for Bootstrap styling and the delete confirmation modal. This educational application uses session-only data and has no authentication. Use sample data in the public classroom demo.
 
 ## Run with Docker Compose
 
@@ -16,6 +16,43 @@ docker compose ps
 ```
 
 Open http://localhost:8080/ and http://localhost:8080/health.php (expected response: OK). To use another host port, set APP_PORT before starting, for example `APP_PORT=8081 docker compose up -d --build` on Linux/macOS. In PowerShell use `$env:APP_PORT="8081"; docker compose up -d --build`. No secrets or environment variables are required.
+
+## Deploy to a VPS
+
+Use a Linux VM with a browser terminal or SSH. On the iximiuz Labs Docker Playground, Git, Docker Engine, and the Compose plugin were already installed.
+
+1. Verify Git and Docker on the remote VM:
+
+   ```sh
+   git --version
+   docker --version
+   docker compose version
+   ```
+
+   On a fresh Ubuntu VPS, install Git with `sudo apt-get update && sudo apt-get install -y git ca-certificates curl`. If Docker is missing, [add Docker's official apt repository for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository), then run `sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`. Run the Docker commands with `sudo` if your Linux account requires it.
+
+2. Clone the repository, build the image, and start the container:
+
+   ```sh
+   git clone https://github.com/Abod-2005/php-book-library.git
+   cd php-book-library
+   docker compose --progress plain build
+   docker compose up -d
+   docker compose ps
+   curl -fsS http://127.0.0.1:8080/health.php && echo
+   ```
+
+3. In iximiuz Labs, choose **Expose Port**, enter `8080`, turn on **Public**, leave the upstream **HTTPS** switch off, and select **Expose**. The public link uses HTTPS and forwards to HTTP on the VM. On a VPS with a public IP instead, allow TCP port `8080` in the cloud firewall and open `http://VPS_IP:8080/`.
+
+4. Open the public link in a browser. The library form and book list should load. The `/health.php` endpoint should respond with `OK`. To exercise add, edit, and delete from the VM, run `bash tests/smoke.sh http://127.0.0.1:8080`.
+
+## Production URL
+
+[Open the Assignment 3 deployment](https://6b0ddd9248d54312ba5c016d-7ec045.node-eu-12c3.iximiuz.com/)
+
+This is the public URL observed during the 30 November 2026 playground session. The URL is available while the session is active. When the session ends, repeat the deployment steps on a fresh VM and update the URL with the new address.
+
+See the [deployment screenshots](docs/screenshots/assignment-3/) and [deployment notes](docs/notes.md#assignment-3-vps-deployment).
 
 ## Alternative: Docker CLI
 
