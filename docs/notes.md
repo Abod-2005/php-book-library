@@ -35,3 +35,5 @@ The public repository was cloned on an iximiuz Labs Basic Docker Playground VM i
 The first public link returned an upstream connection error because the ingress was trying to use HTTPS to connect to the PHP container. Exposing port 8080 with **Public** enabled and the upstream **HTTPS** switch off fixed the mismatch. The book list and form loaded at the new public HTTPS link.
 
 The Basic playground has temporary storage and up to one hour of daily playtime. The public URL is tied to the running session. After expiry, redeploy by starting a fresh VM, cloning the repo, building and starting the service, and exposing port 8080 again. The screenshots preserve the deployment evidence for review.
+
+On 1 December 2026, the application was redeployed on a fresh playground. The current evidence screenshot shows the public URL in the browser address bar. Screenshots 1–4 document the original 30 November deployment. [Open the 1 December deployment](https://6b0df6fe48d54312ba61a315-c8624f.node-eu-d241.iximiuz.com/index.php).

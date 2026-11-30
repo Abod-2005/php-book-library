@@ -48,9 +48,9 @@ Use a Linux VM with a browser terminal or SSH. On the iximiuz Labs Docker Playgr
 
 ## Production URL
 
-[Open the Assignment 3 deployment](https://6b0ddd9248d54312ba5c016d-7ec045.node-eu-12c3.iximiuz.com/)
+[Open the Assignment 3 deployment](https://6b0df6fe48d54312ba61a315-c8624f.node-eu-d241.iximiuz.com/index.php)
 
-This is the public URL observed during the 30 November 2026 playground session. The URL is available while the session is active. When the session ends, repeat the deployment steps on a fresh VM and update the URL with the new address.
+This is the public URL observed during the 1 December 2026 redeployment. The URL is available while the session is active. When the session ends, repeat the deployment steps on a fresh VM and update the URL with the new address.
 
 See the [deployment screenshots](docs/screenshots/assignment-3/) and [deployment notes](docs/notes.md#assignment-3-vps-deployment).
 
